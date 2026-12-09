@@ -1,0 +1,53 @@
+/* Case-study pages (Axonis 1:40416, Complier 1:40442, Tradex 1:40471).
+   Shares :root tokens, .stage, footer and .curve-arrow from style.css. */
+
+/* The page content is positioned from the top of the page; the sticky bar overlays it. */
+.topbar {
+  position: sticky; top: 0; z-index: 10; width: 1440px; height: 109px;
+  padding: 30px 10px; background: #fff; display: flex; align-items: center; justify-content: center;
+  filter: drop-shadow(1px 3px 4px rgba(116, 116, 116, 0.25));
+}
+.topbar__home {
+  display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px;
+  background: rgba(255, 247, 227, 0.4); border-radius: 12px;
+  font-size: 20px; line-height: normal; color: var(--ink); text-align: center; white-space: nowrap;
+}
+.topbar__home:hover { background: rgba(255, 247, 227, 0.8); }
+
+.case { margin-top: -109px; }
+
+.case__col {
+  position: absolute; left: 80px; top: 129px; width: 846px;
+  display: flex; flex-direction: column; gap: 60px;
+}
+.case__head { display: flex; flex-direction: column; gap: 30px; width: 100%; }
+.case__label { font-size: 20px; line-height: normal; color: var(--grey); }
+.case__title { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.case__name-row { display: flex; align-items: center; height: 60px; width: 100%; }
+.case__name { position: relative; flex: none; height: 60px; }
+.case__name span {
+  position: absolute; inset: 0; font-size: 48px; font-weight: 600; line-height: normal; white-space: nowrap; color: var(--ink);
+}
+.case__ext { display: flex; }
+.case__role { font-size: 20px; line-height: normal; color: var(--ink); }
+
+.case__body { display: flex; flex-direction: column; gap: 26px; width: 100%; color: var(--ink); }
+.case__block { display: flex; flex-direction: column; gap: 16px; width: 100%; }
+.case__h { margin: 0; font-size: 20px; font-weight: 600; line-height: normal; }
+.case__p { font-size: 16px; line-height: 1.6; }
+.case__p--pre { white-space: pre-wrap; }
+
+.case__quote {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 20px 80px; text-align: center;
+  font-family: 'Oleo Script', cursive; font-size: 16px; line-height: 1.6; letter-spacing: 0.32px; white-space: pre-wrap;
+}
+
+.case__onboard {
+  align-self: center; width: 470.353px; height: 345.579px; border-radius: 6.533px;
+  background: #fdfdfd; box-shadow: -3.266px 3.92px 3.266px rgba(162, 162, 162, 0.25);
+}
+.case__onboard--tradex { width: 564px; height: 358px; border-radius: 0; background: none; box-shadow: none; }
+
+.case__shot { position: absolute; max-width: none; }
+.case__star { position: absolute; width: 365px; height: 300px; }
