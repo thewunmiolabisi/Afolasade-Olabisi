@@ -378,3 +378,13 @@ section, footer { position: relative; width: 1440px; background: #fff; overflow:
   -webkit-backdrop-filter: none;
   box-shadow: 0 4px 14px rgba(38, 39, 40, 0.08);
 }
+
+/* Let the animated gradient ring cover the pill's complete outline. */
+.pill::before {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: auto;
+  height: auto;
+}
