@@ -369,3 +369,12 @@ section, footer { position: relative; width: 1440px; background: #fff; overflow:
 .s-art--net {
   opacity: 0.85;
 }
+
+/* Keep page content from showing through the fixed navigation card. */
+.nav {
+  background-color: #fff7e3;
+  opacity: 1;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 0 4px 14px rgba(38, 39, 40, 0.08);
+}
