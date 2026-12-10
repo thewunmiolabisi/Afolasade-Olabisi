@@ -1,0 +1,27 @@
+/* Work history layout */
+.work { height: auto; min-height: 840px; padding: 265px 0 306.3px; }
+.work__wave { top: auto; bottom: -30px; }
+.rows--work { position: relative; left: auto; top: auto; margin-left: 110px; }
+.row--history { align-items: flex-start; }
+.row--kess .wh { margin-top: 8.7px; }
+.wh { flex: 1 0 0; min-width: 1px; }
+.wh__head { margin: 0; font-size: 48px; font-weight: 600; line-height: 60px; }
+.wh__btn { display: block; width: 100%; margin: -10px 0; padding: 10px 0; border: 0; background: none; font: inherit; color: var(--ink); text-align: left; line-height: 60px; cursor: pointer; }
+.wh__btn[aria-expanded='false']:hover,
+.wh__btn[aria-expanded='false']:focus-visible { padding-left: 20px; }
+.wh__btn:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.wh__body { width: 722px; max-width: 100%; margin-top: 20px; display: flex; flex-direction: column; gap: 32px; font-size: 20px; line-height: normal; color: var(--ink); }
+.wh__body[hidden] { display: none; }
+.wh__role { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+.wh__title { font-weight: 600; }
+.wh__text { font-weight: 400; }
+.wh__list { list-style: disc outside; font-weight: 400; white-space: pre-wrap; }
+.wh__list li { margin-left: 30px; }
+.row__side { flex: none; height: 60px; display: flex; flex-direction: column; justify-content: flex-end; }
+.row__side--kess { height: 68.7px; }
+
+/* Tighter spacing when a work-history item is expanded. */
+.wh__body { gap: 16px; line-height: 1.3; }
+.wh__role { gap: 7px; }
+.wh__list { white-space: normal; line-height: 1.3; }
+.wh__list li + li { margin-top: 6px; }
