@@ -108,7 +108,7 @@ section, footer { position: relative; width: 1440px; background: #fff; overflow:
 
 /* Projects */
 .projects { height: 1019px; }
-.curve-arrow { position: absolute; left: 992.87px; top: 468.76px; width: 44.769px; height: 119.634px; }
+/* .curve-arrow { position: absolute; left: 992.87px; top: 468.76px; width: 44.769px; height: 119.634px; }
 .curve-arrow img { position: absolute; left: -2.23%; right: -2.23%; top: -0.84%; bottom: -0.84%; width: 104.46%; height: 101.68%; }
 .collage { position: absolute; left: 0; top: 765px; width: 1440px; height: 260px; overflow: hidden; }
 .collage .c { position: absolute; }
@@ -126,7 +126,25 @@ section, footer { position: relative; width: 1440px; background: #fff; overflow:
 .c7 { left: calc(50% + 161.12px); top: calc(50% + 58.35px); width: 244.595px; height: 267.166px; transform: translate(-50%, -50%); }
 .c7 img { width: 189.316px; height: 222.698px; transform: rotate(-16.44deg); }
 .c8 { left: calc(50% + 271.97px); top: 165px; width: 255px; height: 219.1px; transform: translateX(-50%); }
-.c9 { left: calc(50% + 418.16px); top: 116px; width: 201.385px; height: 220px; transform: translateX(-50%); }
+.c9 { left: calc(50% + 418.16px); top: 116px; width: 201.385px; height: 220px; transform: translateX(-50%); } */
+.collage {
+  position: absolute;
+  left: 0;
+  top: 765px;
+  width: 1440px;
+  height: 260px;
+  overflow: hidden;
+}
+
+.collage__image {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 1440px;
+  height: auto;
+  max-width: none;
+  transform: translateX(-50%);
+}
 
 /* Design experiments */
 .experiments { height: 840px; }
