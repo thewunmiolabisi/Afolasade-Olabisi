@@ -450,3 +450,516 @@ html::-webkit-scrollbar-track,
 body::-webkit-scrollbar-track,
 ::-webkit-scrollbar-track,
 ::-webkit-scrollbar-track-piece { background: var(--card); }
+
+/* ==========================================================================
+   MOBILE & TABLET RESPONSIVENESS (<= 900px)
+   Converts the 1440px absolute canvas into a vertical, touch-friendly layout
+   without changing HTML or affecting desktop (>= 901px).
+   ========================================================================== */
+@media (max-width: 900px) {
+  /* Reset fixed 1440px canvas */
+  .stage,
+  section,
+  footer {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    transform: none !important;
+  }
+
+  /* Compact top navigation bar */
+  .nav-wrap {
+    position: sticky;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    padding: 10px 16px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 100;
+    pointer-events: auto;
+  }
+
+  .nav {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 16px;
+    padding: 10px 14px;
+    font-size: 14px;
+    box-shadow: 0 2px 10px rgba(38, 39, 40, 0.06);
+  }
+
+  /* HOME SECTION */
+  .home {
+    padding: 36px 20px 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    overflow: hidden;
+  }
+
+  .home__grid {
+    left: auto;
+    right: -120px;
+    top: -60px;
+    width: 420px;
+    height: auto;
+    opacity: 0.45;
+    pointer-events: none;
+  }
+
+  .home__intro {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    width: 100%;
+    gap: 14px;
+    z-index: 1;
+  }
+
+  .hand--24 {
+    font-size: 20px;
+  }
+
+  .home__title {
+    font-size: clamp(44px, 12vw, 72px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+  }
+
+  .home__bio {
+    width: 100%;
+  }
+
+  .home__current {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    padding: 16px;
+    background: var(--card);
+    border-radius: 14px;
+    z-index: 1;
+  }
+
+  .home__current-title {
+    width: 100%;
+    font-size: 16px;
+  }
+
+  .home__current-list {
+    font-size: 16px;
+    padding-left: 20px;
+  }
+
+  /* SHARED SECTION INTROS */
+  .intro,
+  .work .intro,
+  .projects .intro,
+  .intro--394,
+  .experiments .intro,
+  .experiments[data-slide='1'] .intro {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .intro__text {
+    font-size: 17px;
+  }
+
+  .pill {
+    width: auto;
+    min-width: 0;
+    align-self: flex-start;
+  }
+
+  .pill__label {
+    font-size: 16px;
+    padding: 8px 14px;
+    height: 40px;
+  }
+
+  /* WORK HISTORY SECTION */
+  .work {
+    padding: 48px 20px 100px;
+    overflow: hidden;
+  }
+
+  .rows--work {
+    width: 100%;
+    margin-left: 0;
+    gap: 16px;
+  }
+
+  .row--history {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .wh {
+    width: 100%;
+  }
+
+  .wh__head {
+    font-size: clamp(26px, 7vw, 34px);
+    line-height: 1.2;
+  }
+
+  .wh__btn {
+    margin: 0;
+    padding: 4px 0;
+    line-height: 1.2;
+  }
+
+  .wh__btn[aria-expanded='false']:hover,
+  .wh__btn[aria-expanded='false']:focus-visible {
+    padding-left: 8px;
+  }
+
+  .wh__body {
+    width: 100%;
+    margin-top: 12px;
+    font-size: 16px;
+  }
+
+  .wh__list li {
+    margin-left: 20px;
+  }
+
+  .row__side,
+  .row__side--kess {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    padding-bottom: 0;
+    align-items: flex-start;
+  }
+
+  .row__role,
+  .row__role--pre {
+    font-size: 14px;
+    white-space: normal;
+    color: var(--grey);
+  }
+
+  .row__roles {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .row__roles > .row__role:first-child {
+    padding-bottom: 0;
+  }
+
+  .row__squiggle {
+    transform: rotate(-90deg);
+  }
+
+  .work__wave {
+    left: 0;
+    bottom: -10px;
+    width: 100%;
+    height: 75px;
+    object-fit: cover;
+  }
+
+  /* PROJECTS SECTION */
+  .projects {
+    padding: 48px 20px 36px;
+    overflow: hidden;
+  }
+
+  .rows--projects {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    width: 100%;
+    gap: 16px;
+  }
+
+  .rows--projects .row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .row__lead {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .row__name {
+    width: auto !important;
+    height: auto;
+    flex: 1;
+  }
+
+  .row__name span {
+    position: relative;
+    inset: auto;
+    font-size: clamp(26px, 7vw, 34px);
+    line-height: 1.2;
+    white-space: normal;
+  }
+
+  .collage {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: calc(100% + 40px);
+    margin: 32px -20px 0;
+    height: 140px;
+  }
+
+  .collage__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* DESIGN EXPERIMENTS CAROUSEL */
+  .experiments {
+    padding: 48px 20px;
+    overflow: hidden;
+  }
+
+  .curve-arrow {
+    display: none;
+  }
+
+  .carousel {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .slide {
+    position: relative;
+    inset: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .slide[hidden] {
+    display: none;
+  }
+
+  .slide__card {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    border-radius: 16px;
+  }
+
+  .slide__card--white {
+    padding: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  }
+
+  .slide__meal {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+  }
+
+  /* Place prev/next buttons side-by-side below the slide image */
+  .carousel__btn {
+    position: relative;
+    left: auto !important;
+    top: auto !important;
+    width: 48px;
+    height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .carousel__btn svg {
+    width: 48px;
+    height: 48px;
+  }
+
+  /* SNEAK INTO MY LIFE */
+  .sneak {
+    padding: 48px 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    overflow: hidden;
+  }
+
+  .s-art {
+    display: none;
+  }
+
+  .note {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    height: auto;
+    background: var(--cream);
+    border-radius: 16px;
+    padding: 20px;
+  }
+
+  .note__paper {
+    display: none;
+  }
+
+  .note__text {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    height: auto;
+    font-size: 15px;
+  }
+
+  .cards {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    gap: 16px;
+  }
+
+  .card {
+    padding: 22px 20px;
+  }
+
+  .card--top {
+    height: auto;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .card__copy {
+    width: 100%;
+    gap: 14px;
+  }
+
+  .cards__row {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .card--clothes {
+    width: 100%;
+    height: auto;
+  }
+
+  .cards__col {
+    width: 100%;
+    gap: 16px;
+  }
+
+  .card--music {
+    gap: 16px;
+  }
+
+  /* Center and scale Polaroid collages cleanly on mobile */
+  .polaroid-stack--outfits,
+  .polaroid-stack--dresses {
+    transform: scale(0.88);
+    transform-origin: center top;
+    margin: 8px auto -16px;
+  }
+
+  /* CTA SECTION */
+  .cta {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: calc(100% + 40px);
+    margin: 16px -20px 0;
+    height: auto;
+    padding: 44px 20px;
+  }
+
+  .cta::before {
+    display: none;
+  }
+
+  .cta__title {
+    font-size: 28px;
+  }
+
+  .cta__text {
+    width: 100%;
+    max-width: 420px;
+    font-size: 16px;
+  }
+
+  /* FOOTER */
+  .footer {
+    height: auto;
+    padding: 44px 20px;
+    gap: 28px;
+  }
+
+  .footer__name-block {
+    align-items: center;
+  }
+
+  .footer__name {
+    font-size: clamp(32px, 9vw, 48px);
+    letter-spacing: 2px;
+  }
+
+  .footer__copy {
+    font-size: 15px;
+  }
+
+  .footer__talk {
+    gap: 14px;
+  }
+
+  .footer__talk p {
+    font-size: 18px;
+  }
+
+  .footer__line {
+    width: 72px;
+  }
+
+  .footer__mail {
+    font-size: 18px;
+    word-break: break-all;
+  }
+
+  .socials {
+    gap: 20px;
+  }
+
+  .socials li a,
+  .socials__static {
+    width: 44px;
+    height: 40px;
+  }
+}
