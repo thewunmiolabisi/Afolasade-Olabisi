@@ -12,7 +12,7 @@
 *,
 *::before,
 *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
 body {
   margin: 0;
   background: #fff;
@@ -24,7 +24,7 @@ p, h1, h2, h3, ul { margin: 0; padding: 0; }
 a { color: inherit; text-decoration: none; }
 img { display: block; max-width: none; }
 
-.stage { width: 1440px; margin: 0 auto; transform-origin: top left; }
+.stage { width: 1440px; margin: 0 auto; transform-origin: top left; overflow: visible; }
 section, footer { position: relative; width: 1440px; background: #fff; overflow: hidden; }
 .hand { font-family: var(--hand); }
 .hand--24 { font-size: 24px; }
@@ -108,43 +108,9 @@ section, footer { position: relative; width: 1440px; background: #fff; overflow:
 
 /* Projects */
 .projects { height: 1019px; }
-/* .curve-arrow { position: absolute; left: 992.87px; top: 468.76px; width: 44.769px; height: 119.634px; }
+.curve-arrow { position: absolute; left: 992.87px; top: 468.76px; width: 44.769px; height: 119.634px; }
 .curve-arrow img { position: absolute; left: -2.23%; right: -2.23%; top: -0.84%; bottom: -0.84%; width: 104.46%; height: 101.68%; }
 .collage { position: absolute; left: 0; top: 765px; width: 1440px; height: 260px; overflow: hidden; }
-.collage .c { position: absolute; }
-.c1 { left: calc(50% - 340.03px); top: 111.3px; width: 225px; height: 220.5px; transform: translateX(-50%); }
-.c2 { left: calc(50% + 42.98px); top: 81px; width: 271.023px; height: 273px; transform: translateX(-50%); }
-.c3, .c4, .c5, .c6, .c7 { display: flex; align-items: center; justify-content: center; transform: translateX(-50%); }
-.c3 { left: calc(50% - 181.13px); top: 36px; width: 314.797px; height: 318.705px; }
-.c3 img { width: 245.516px; height: 251.873px; transform: rotate(-19.24deg); }
-.c4 { left: calc(50% + 247.26px); top: 67px; width: 223.585px; height: 223.6px; }
-.c4 img { width: 172.5px; height: 172.5px; transform: rotate(21.42deg); }
-.c5 { left: calc(50% + 247.63px); top: 85.96px; width: 185.276px; height: 185.3px; }
-.c5 img { width: 142.9px; height: 142.9px; transform: rotate(21.42deg); }
-.c6 { left: calc(50% - 375.03px); top: 176.54px; width: 285.932px; height: 256.1px; }
-.c6 img { width: 255px; height: 219.2px; transform: rotate(-8.93deg); }
-.c7 { left: calc(50% + 161.12px); top: calc(50% + 58.35px); width: 244.595px; height: 267.166px; transform: translate(-50%, -50%); }
-.c7 img { width: 189.316px; height: 222.698px; transform: rotate(-16.44deg); }
-.c8 { left: calc(50% + 271.97px); top: 165px; width: 255px; height: 219.1px; transform: translateX(-50%); }
-.c9 { left: calc(50% + 418.16px); top: 116px; width: 201.385px; height: 220px; transform: translateX(-50%); } */
-.collage {
-  position: absolute;
-  left: 0;
-  top: 765px;
-  width: 1440px;
-  height: 260px;
-  overflow: hidden;
-}
-
-.collage__image {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  width: 1440px;
-  height: auto;
-  max-width: none;
-  transform: translateX(-50%);
-}
 
 /* Design experiments */
 .experiments { height: 840px; }
@@ -163,7 +129,7 @@ section, footer { position: relative; width: 1440px; background: #fff; overflow:
 .carousel__btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 50%; }
 
 /* Personal section and side artwork */
-.sneak { height: 1767px; }
+.sneak { height: 1767px; overflow: visible; }
 .s-art { position: absolute; z-index: 0; object-fit: contain; pointer-events: none; }
 .s-art--1 { left: 1074px; top: 874px; width: 666px; height: 665px; opacity: .13; }
 .s-art--2 { left: -235px; top: 636px; width: 476.605px; height: 482.61px; opacity: .18; }
@@ -204,7 +170,40 @@ section, footer { position: relative; width: 1440px; background: #fff; overflow:
 .polaroid-stack--dresses .polaroid--two { left: 130px; top: 20px; transform: rotate(10deg); }
 .polaroid-stack--dresses .polaroid--three { left: 72px; top: 70px; transform: rotate(-3deg); }
 
-.cta { position: absolute; left: 0; top: 1492px; width: 1440px; height: 275px; padding: 40px 0; background: var(--card); display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+/* CTA full-bleed gray bar */
+.cta {
+  position: absolute;
+  top: 1492px;
+  left: 0;
+  width: 1440px;
+  height: 275px;
+  padding: 40px 0;
+  background: var(--card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  z-index: 1;
+}
+
+.cta::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -200vw;
+  right: -200vw;
+  background: var(--card);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.cta > * {
+  position: relative;
+  z-index: 1;
+}
+
 .cta__title { font-size: 40px; font-weight: 600; line-height: normal; }
 .cta__text { width: 522px; font-size: 20px; line-height: 1.6; }
 .cta__btn { display: flex; align-items: center; justify-content: center; width: 132px; padding: 12px; background: var(--ink); color: var(--cream); border-radius: 12px; font-size: 20px; line-height: normal; transition: opacity .2s; }
@@ -366,20 +365,6 @@ section, footer { position: relative; width: 1440px; background: #fff; overflow:
   opacity: 0.2;
 }
 
-/* Scale the project artwork as a single centered strip and keep the crop frame fixed. */
-.collage {
-  isolation: isolate;
-}
-
-.collage__canvas {
-  position: absolute;
-  inset: 0 auto auto 0;
-  width: 1440px;
-  height: 260px;
-  transform: translateY(-27px) scale(1.32);
-  transform-origin: center top;
-}
-
 /* Bring the personal-section artwork close to full visibility. */
 .s-art--1,
 .s-art--2,
@@ -406,3 +391,62 @@ section, footer { position: relative; width: 1440px; background: #fff; overflow:
   width: auto;
   height: auto;
 }
+
+/* Single flattened project collage image. */
+.collage {
+  position: absolute;
+  left: 0;
+  top: 765px;
+  width: 1440px;
+  height: 260px;
+  overflow: hidden;
+}
+
+.collage__image {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 1440px;
+  height: auto;
+  max-width: none;
+  transform: translateX(-50%);
+}
+
+/* Keep the full collage visible and leave clear space before the next section. */
+.projects {
+  height: 1080px;
+}
+
+.collage {
+  top: 755px;
+  height: 260px;
+}
+
+/* Full-bleed backgrounds outside the fixed 1440px canvas. */
+.work,
+.sneak {
+  overflow: visible;
+}
+
+.work__wave {
+  left: calc(50% - 50vw);
+  width: 100vw;
+  max-width: none;
+  height: 295px;
+}
+
+@media (max-width: 1440px) {
+  .work__wave {
+    left: 0;
+    width: 1440px;
+  }
+}
+
+/* Keep the browser's scrollbar gutter the same gray as the CTA. */
+html { scrollbar-color: #b8b8b8 var(--card); }
+html::-webkit-scrollbar,
+body::-webkit-scrollbar { background: var(--card); }
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track,
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-track-piece { background: var(--card); }
